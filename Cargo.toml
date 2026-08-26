@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/caption-timeline",
+    "crates/caption-style",
+    "crates/caption-render",
+    "crates/video-pipeline",
+    "crates/elitecaps-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"

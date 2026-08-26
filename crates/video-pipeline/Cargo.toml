@@ -1,0 +1,19 @@
+[package]
+name = "video-pipeline"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+# Real single-pass decode/render/encode via libav bindings. Needs
+# libavformat/libavcodec/libavutil dev headers on the build machine
+# (`apt install libavformat-dev libavcodec-dev libavutil-dev` or
+# equivalent) — not available via this sandbox's egress allowlist.
+ffmpeg = ["ffmpeg-next"]
+
+[dependencies]
+caption-timeline = { path = "../caption-timeline" }
+caption-render = { path = "../caption-render" }
+thiserror = "1"
+ffmpeg-next = { version = "7", optional = true }

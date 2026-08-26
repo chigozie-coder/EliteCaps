@@ -1,0 +1,16 @@
+[package]
+name = "elitecaps-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "elitecaps"
+path = "src/main.rs"
+
+[dependencies]
+caption-timeline = { path = "../caption-timeline" }
+caption-style = { path = "../caption-style" }
+caption-render = { path = "../caption-render" }
+video-pipeline = { path = "../video-pipeline" }
+serde_json = "1"

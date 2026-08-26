@@ -1,0 +1,18 @@
+[package]
+name = "caption-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+# Real Skia CPU rasterization. Off by default in this scaffold because
+# skia-safe needs a prebuilt/self-built Skia binary; enable once your dev
+# machine (not this sandbox) has network access to fetch it, or point
+# SKIA_SOURCE_DIR at a local checkout. See README.
+skia = ["skia-safe"]
+
+[dependencies]
+caption-timeline = { path = "../caption-timeline" }
+caption-style = { path = "../caption-style" }
+skia-safe = { version = "0.75", optional = true }
